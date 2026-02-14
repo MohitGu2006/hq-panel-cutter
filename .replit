@@ -1,0 +1,48 @@
+entrypoint = "index.html"
+modules = ["web", "python-3.11", "nodejs-20"]
+
+[nix]
+channel = "stable-24_11"
+packages = ["static-web-server"]
+
+[deployment]
+publicDir = "/"
+deploymentTarget = "static"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Serve static (Fix)"
+
+[[workflows.workflow]]
+name = "Serve static (Fix)"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npx serve -l 5000"
+waitForPort = 5000
+
+[[ports]]
+localPort = 80
+externalPort = 80
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[agent]
+expertMode = true
